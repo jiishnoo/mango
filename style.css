@@ -1,0 +1,62 @@
+/* Basic custom styles that complement Tailwind utilities */
+
+/* Buttons */
+.btn-primary {
+  background-color: #f97316; /* orange-500 */
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(249,115,22,0.12);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(249,115,22,0.14); }
+
+.btn-outline {
+  border: 2px solid rgba(249,115,22,0.12);
+  color: #c2410c;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+.btn-sm-primary {
+  background-color: #fb923c;
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+.btn-sm-outline {
+  border: 1px solid #fed7aa;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.5rem;
+  background: transparent;
+}
+
+/* small badge */
+.badge {
+  background: linear-gradient(135deg,#fff7ed,#ffedd5);
+  color: #b45309;
+  padding: 0.45rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(245,158,11,0.08);
+}
+
+/* product card */
+.product-card { transition: transform .18s ease, box-shadow .18s ease; }
+.product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(15,23,42,0.06); }
+
+/* recipe card */
+.recipe-card { transition: transform .15s ease; }
+.recipe-card:hover { transform: translateY(-4px); }
+
+/* contact form small tweak */
+.contact-form input, .contact-form textarea { outline: none; transition: box-shadow .12s ease; }
+.contact-form input:focus, .contact-form textarea:focus { box-shadow: 0 6px 18px rgba(253,186,116,0.18); border-color: #fdba74; }
+
+/* small responsive tweak for hero image */
+@media (max-width: 768px) {
+  .hero-right img { height: 48vw; object-fit: cover; }
+}

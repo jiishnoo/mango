@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mango Bliss — Fresh Juice</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <!-- ✅ Correct favicon -->
+  <link rel="icon" type="image/png" href="./images/logo.png">
+
+  <style>
+    .hero-bg {
+      background: linear-gradient(120deg, #f59e0b 0%, #f97316 50%, #ea580c 100%);
+      color: white;
+    }
+    .accent {
+      background: linear-gradient(90deg,#00ff2a,#cfeb00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .card-shadow {
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    }
+    .hero-art { width: 520px; max-width: 70%; }
+  </style>
+</head>
+<body class="antialiased font-sans bg-orange-50 text-orange-900">
+
+  <!-- NAV -->
+  <header class="fixed w-full z-40">
+    <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="text-lg font-semibold">MangoBliss</div>
+      </div>
+      <div class="hidden md:flex items-center gap-6 text-sm">
+        <a class="hover:underline" href="#shop">Shop</a>
+        <a class="hover:underline" href="#features">Benefits</a>
+        <a class="hover:underline" href="#products">Flavours</a>
+        <a class="hover:underline" href="#contact">Contact</a>
+        <button id="buyBtn" class="ml-2 px-4 py-2 rounded-md bg-gradient-to-r from-yellow-400 to-orange-500 text-white shadow-md">Order Now</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="pt-24">
+
+    <!-- HERO -->
+    <section class="hero-bg relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-8 items-center">
+        <div class="space-y-6">
+          <h1 class="text-4xl md:text-5xl font-extrabold leading-tight hero-title">
+            Refresh Your Day with <span class="accent">Mango Bliss</span>
+          </h1>
+          <p class="text-white/90 max-w-xl">
+            Made from sun-ripened mangoes, every sip of Mango Bliss is packed with vitamins, energy, and pure tropical joy.
+          </p>
+
+          <div class="flex gap-4 items-center">
+            <a href="#products" class="px-6 py-3 rounded-md bg-white text-orange-900 font-semibold shadow-lg inline-block">Shop Now</a>
+            <button id="learn" class="px-4 py-3 rounded-md border border-white text-white/90">Learn More</button>
+          </div>
+
+          <div class="mt-6 grid grid-cols-3 gap-3 max-w-xs">
+            <div class="text-center">
+              <div class="text-2xl font-bold text-white">100%</div>
+              <div class="text-sm text-white/90">Natural</div>
+            </div>
+            <div class="text-center">
+              <div class="text-2xl font-bold text-white">Rich</div>
+              <div class="text-sm text-white/90">Vitamins</div>
+            </div>
+            <div class="text-center">
+              <div class="text-2xl font-bold text-white">Fresh</div>
+              <div class="text-sm text-white/90">Energy</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- hero art / product image -->
+        <div class="flex justify-center md:justify-end">
+          <div class="relative transform-gpu">
+            <img id="heroImage" class="hero-art rounded-3xl card-shadow" src="./images/medium.png" alt="Mango Juice Bottle"/>
+            <div class="absolute -left-6 -top-6 bg-white/20 backdrop-blur-sm text-white px-3 py-1 rounded-md text-sm">Fresh Arrival</div>
+          </div>
+        </div>
+      </div>
+
+      <div aria-hidden>
+        <svg viewBox="0 0 1440 80" class="w-full" preserveAspectRatio="none">
+          <path d="M0,0 C300,80 1140,0 1440,80 L1440,160 L0,160 Z" fill="#fffaf0"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section id="features" class="max-w-6xl mx-auto px-6 py-16 -mt-4">
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-xl bg-white card-shadow">
+          <h3 class="font-semibold text-lg mb-2">Boost Immunity</h3>
+          <p class="text-sm text-orange-600">Packed with Vitamin C to keep you strong and healthy.</p>
+        </div>
+        <div class="p-6 rounded-xl bg-white card-shadow">
+          <h3 class="font-semibold text-lg mb-2">Instant Energy</h3>
+          <p class="text-sm text-orange-600">Natural sugars give you the perfect energy boost anytime.</p>
+        </div>
+        <div class="p-6 rounded-xl bg-white card-shadow">
+          <h3 class="font-semibold text-lg mb-2">Pure & Fresh</h3>
+          <p class="text-sm text-orange-600">Sourced from farm-fresh mangoes without preservatives.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLAVOURS -->
+    <section id="products" class="max-w-6xl mx-auto px-6 py-8">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="text-2xl font-bold">Our Flavours</h2>
+          <p class="text-sm text-orange-600">Tropical goodness in every sip</p>
+        </div>
+        <a href="#shop" class="text-sm underline">See all</a>
+      </div>
+
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+        <article class="product-card bg-white rounded-2xl p-4 card-shadow">
+          <div class="relative overflow-hidden rounded-xl">
+            <img class="w-full h-48 object-cover rounded-xl" src="./images/17612829.jpg" alt="Classic Mango" />
+            <div class="absolute left-3 bottom-3 bg-white/80 px-3 py-1 rounded text-sm">Classic Mango</div>
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <div class="font-semibold">Classic Mango</div>
+            <div class="text-lg font-bold">₹120</div>
+          </div>
+        </article>
+
+        <article class="product-card bg-white rounded-2xl p-4 card-shadow">
+          <div class="relative overflow-hidden rounded-xl">
+            <img class="w-full h-48 object-cover rounded-xl" src="./images/mint.jpeg" alt="Mint Mango" />
+            <div class="absolute left-3 bottom-3 bg-white/80 px-3 py-1 rounded text-sm">Mint Mango</div>
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <div class="font-semibold">Mint Mango</div>
+            <div class="text-lg font-bold">₹140</div>
+          </div>
+        </article>
+
+        <article class="product-card bg-white rounded-2xl p-4 card-shadow">
+          <div class="relative overflow-hidden rounded-xl">
+            <img class="w-full h-48 object-cover rounded-xl" src="./images/spice.jpg" alt="Spicy Mango" />
+            <div class="absolute left-3 bottom-3 bg-white/80 px-3 py-1 rounded text-sm">Spicy Mango</div>
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <div class="font-semibold">Spicy Mango</div>
+            <div class="text-lg font-bold">₹150</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="max-w-6xl mx-auto px-6 py-14">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h3 class="text-3xl font-bold">Taste the Sunshine</h3>
+          <p class="text-orange-700 mt-2">Every drop of Mango Bliss is like a sip of tropical sunshine. Refresh, recharge, and enjoy life’s sweetest moments.</p>
+          <div class="mt-6">
+            <a class="px-5 py-3 rounded-md bg-gradient-to-r from-yellow-400 to-orange-500 text-white inline-block">Order Now</a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <img class="w-full h-28 object-cover rounded-xl" src="./images/30620868.jpg"/>
+          <img class="w-full h-28 object-cover rounded-xl" src="./images/33337321.jpg"/>
+          <img class="w-full h-28 object-cover rounded-xl" src="./images/6493405.jpg"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="max-w-6xl mx-auto px-6 py-16">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-bold">Get in Touch</h2>
+        <p class="text-orange-700 mt-2">We’d love to hear from you. Drop us a message!</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-10 items-start">
+        <!-- Contact Form -->
+        <form class="space-y-4 bg-white p-6 rounded-2xl card-shadow">
+          <input type="text" placeholder="Your Name" class="w-full px-4 py-3 rounded-lg border border-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-400" />
+          <input type="email" placeholder="Your Email" class="w-full px-4 py-3 rounded-lg border border-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-400" />
+          <textarea placeholder="Your Message" rows="5" class="w-full px-4 py-3 rounded-lg border border-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-400"></textarea>
+          <button type="submit" class="w-full px-5 py-3 rounded-md bg-gradient-to-r from-yellow-400 to-orange-500 text-white font-semibold shadow-lg">Send Message</button>
+        </form>
+
+        <!-- Contact Info -->
+        <div class="space-y-6 bg-white p-6 rounded-2xl card-shadow">
+          <div>
+            <h3 class="font-semibold text-lg">Our Location</h3>
+            <p class="text-sm text-orange-700">123 Sunshine Street,<br>Kochi, Kerala, India</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-lg">Email Us</h3>
+            <p class="text-sm text-orange-700">support@mangobliss.com</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-lg">Call Us</h3>
+            <p class="text-sm text-orange-700">+91 98765 43210</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t bg-white/70 border-orange-200">
+      <div class="max-w-6xl mx-auto px-6 py-8">
+        <div class="flex flex-col md:flex-row md:justify-between gap-6">
+          <div>
+            <div class="font-bold text-lg">MangoBliss</div>
+            <div class="text-sm text-orange-600 mt-2">Fresh. Natural. Tropical.</div>
+          </div>
+          <div class="flex gap-6 text-sm text-orange-700">
+            <div>Help</div>
+            <div>Shipping</div>
+            <div>Contact</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- GSAP Animations -->
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from(".hero-title", { y: 40, opacity: 0, duration: 1, ease: "power3.out" });
+    gsap.from(".hero-bg p, .hero-bg .hero-art, .hero-bg .accent", {
+      y: 20, opacity: 0, duration: 0.8, stagger: 0.12, ease: "power3.out"
+    });
+    gsap.to("#heroImage", { y: -12, repeat: -1, yoyo: true, ease: "sine.inOut", duration: 3 });
+
+    gsap.from(".product-card", {
+      scrollTrigger: { trigger: "#products", start: "top 80%" },
+      y: 30, opacity: 0, duration: 0.7, stagger: 0.15, ease: "power2.out"
+    });
+
+    gsap.from("#features > .grid > div", {
+      scrollTrigger: { trigger: "#features", start: "top 85%" },
+      y: 20, opacity: 0, duration: 0.6, stagger: 0.12
+    });
+
+    gsap.to("#buyBtn", { scale: 1.05, yoyo: true, repeat: -1, duration: 1.8, ease: "sine.inOut" });
+
+    // Contact Section Animation
+    gsap.from("#contact form, #contact div.space-y-6", {
+      scrollTrigger: { trigger: "#contact", start: "top 80%" },
+      y: 40, opacity: 0, duration: 0.8, stagger: 0.2, ease: "power2.out"
+    });
+  </script>
+</body>
+</html>
